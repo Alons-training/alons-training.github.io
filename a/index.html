@@ -38,7 +38,7 @@ function run(){if(!id){c.innerHTML='<h1>بطاقة غير معروفة</h1>';ret
   if(!d.ok&&d.reason==='notfound'){c.innerHTML='<div class="badge bad">!</div><h1>بطاقة غير مسجّلة</h1>';return}
   if(!pin){login(d.person);return}
   if(!d.ok&&d.reason==='pin'){try{localStorage.removeItem('ons_pin')}catch(e){};pin='';login(d.person,'<b style="color:var(--bad)">الرمز غير صحيح.</b> اكتب رمز جوال الأنس.');return}
-  if(!d.ok){c.innerHTML='<h1>حدث خطأ</h1><p class="mut">حاول مرة ثانية.</p>';return}
+  if(!d.ok){c.innerHTML='<h1>حدث خطأ</h1><p class="mut">حاول مرة ثانية.</p><p class="mut" style="font-size:12px;opacity:.6" dir="ltr">'+esc(d.msg||d.error||d.reason||JSON.stringify(d).slice(0,120))+'</p>';return}
   if(d.member){c.innerHTML=`<div class="badge ok" style="background:var(--g)">★</div><h1>عضو معتمد</h1>${who(d.person)}
    <div class="rows"><div class="r"><span>الميزة</span><b>خصم ${d.discount}% من قيمة أي حجز في مرافق غرف وقاعات الأنس (لا يشمل الدورات)</b></div><div class="r"><span>اليوم</span><b>${esc(d.date)} · ${esc(d.time)}</b></div></div>
    <input id="nt" placeholder="ملاحظة: الغرفة أو مدة الحجز (اختياري)" style="letter-spacing:0;font-size:15px"><button onclick="disc()">تسجيل استفادة من الخصم</button>

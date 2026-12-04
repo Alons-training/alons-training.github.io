@@ -35,7 +35,8 @@ function load(k){c.innerHTML='<div class="spin"></div><p class="mut">جارٍ ا
   if(d.ok){c.innerHTML=`<div class="badge ok">✓</div><h1>شهادة صحيحة وموثّقة</h1><p class="mut">صادرة من معهد الأنس للتدريب والتأهيل</p><div class="nm">${esc(d.name)}</div>
   <div class="rows"><div class="r"><span>البرنامج</span><b>${esc(d.course)}</b></div><div class="r"><span>المدرب</span><b>${esc(d.trainer)}</b></div><div class="r"><span>المدة</span><b>${esc(d.hours)} · ${esc(d.days)}</b></div><div class="r"><span>الفترة</span><b>${esc(d.period)}</b></div><div class="r"><span>رقم الشهادة</span><b dir="ltr">${esc(d.no)}</b></div><div class="r"><span>تاريخ الإصدار</span><b>${esc(d.issued)}</b></div></div>`}
   else if(d.reason==='suspended'){c.innerHTML=`<div class="badge bad">!</div><h1>هذه الشهادة موقوفة</h1><p class="mut">للاستفسار تواصل مع إدارة المعهد.</p>`}
-  else form('<b style="color:var(--bad)">لم نجد شهادة بهذا الرمز.</b> تأكد من الرمز وحاول مرة ثانية.')
+  else if(d.reason==='notfound') form('<b style="color:var(--bad)">لم نجد شهادة بهذا الرمز.</b> تأكد من الرمز وحاول مرة ثانية.')
+  else form('تعذّر التحقق الآن، حاول بعد قليل.<br><small style="opacity:.5">'+esc(d.msg||d.error||d.reason||'?')+'</small>')
  }).catch(e=>form('تعذّر الاتصال الآن، حاول بعد قليل.<br><small style="opacity:.5">'+esc(e&&e.message||e)+'</small>'))}
 code?load(code.toUpperCase()):form();
 </script></body></html>
